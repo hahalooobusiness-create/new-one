@@ -1,0 +1,596 @@
+# =====================================
+#   OreForge - Box Tycoon Configuration
+# =====================================
+
+box:
+  size: 11          # box is size x size blocks (odd number recommended)
+  height: 6         # how many layers deep
+  gap: 20           # spacing between player boxes in the world
+  origin-x: 5000     # where the box grid starts (pick an unused area)
+  origin-z: 5000
+  origin-y: 100
+  refill-interval-seconds: 300   # how often empty spots auto-refill
+
+# Sell value per block type (before multipliers)
+ore-values:
+  STONE: 1
+  COAL_ORE: 4
+  IRON_ORE: 8
+  GOLD_ORE: 16
+  DIAMOND_ORE: 40
+  EMERALD_ORE: 65
+
+# Chance weight for each ore appearing on refill (higher = more common)
+ore-weights:
+  STONE: 100
+  COAL_ORE: 45
+  IRON_ORE: 30
+  GOLD_ORE: 15
+  DIAMOND_ORE: 6
+  EMERALD_ORE: 2
+
+pickaxe-upgrade:
+  base-multiplier: 1.0
+  increment-per-level: 0.15
+  base-cost: 500
+  cost-growth: 1.35   # cost multiplies by this each level
+  max-level: 50
+
+prestige:
+  min-level-required: 25    # pickaxe level needed to prestige
+  bonus-per-prestige: 0.25  # permanent multiplier bonus per prestige
+  max-prestige: 20
+
+# ---------------------------------------
+# Ascension (Prestige II) - the endgame layer above max Prestige. Reached by
+# running /prestige again once you're at max Prestige - resets Prestige and
+# pickaxe level, grants a large permanent bonus instead. Gives your most
+# invested players somewhere to keep grinding (and buying Level Skips/XP
+# Surges/Boosters for) instead of hitting a hard progression ceiling.
+# ---------------------------------------
+ascension:
+  bonus-per-ascension: 0.50   # +50% permanent multiplier per ascension - large on purpose, this is deep endgame
+  max-ascension: 10
+
+generators:
+  tick-interval-seconds: 60
+  storage-cap-multiplier: 60  # generator stores up to (payout * this many ticks) before you must collect
+  tiers:
+    # --- Coin-tier generators: earned through normal play ---
+    1:
+      cost: 1000
+      payout-per-tick: 5
+      display-name: "&7Generator I"
+      currency: COINS
+    2:
+      cost: 5000
+      payout-per-tick: 22
+      display-name: "&fGenerator II"
+      currency: COINS
+    3:
+      cost: 20000
+      payout-per-tick: 90
+      display-name: "&eGenerator III"
+      currency: COINS
+    4:
+      cost: 75000
+      payout-per-tick: 340
+      display-name: "&6Generator IV"
+      currency: COINS
+    5:
+      cost: 250000
+      payout-per-tick: 1200
+      display-name: "&bGenerator V"
+      currency: COINS
+    # --- Gem-tier generators: real-money exclusive, far above free-earned power ---
+    6:
+      cost: 800
+      payout-per-tick: 2500
+      display-name: "&5Generator VI"
+      currency: GEMS
+    7:
+      cost: 1600
+      payout-per-tick: 5200
+      display-name: "&5Generator VII"
+      currency: GEMS
+    8:
+      cost: 2800
+      payout-per-tick: 9800
+      display-name: "&5Generator VIII"
+      currency: GEMS
+    9:
+      cost: 4200
+      payout-per-tick: 16000
+      display-name: "&5Generator IX"
+      currency: GEMS
+    10:
+      cost: 5000
+      payout-per-tick: 24000
+      display-name: "&d&lGenerator X (LEGENDARY)"
+      currency: GEMS
+
+generator-slots:
+  free-base: 4   # placeable generator slots for players with no rank
+
+# ---------------------------------------
+# Box Expansion: increases box DEPTH (more ore layers straight down), not
+# footprint width - this keeps every player's box on the same X/Z grid
+# spacing regardless of their expansion tier. Tier 0 = base (box.height).
+# ---------------------------------------
+box-expansion:
+  tiers:
+    1:
+      height: 10
+      cost: 50000
+    2:
+      height: 16
+      cost: 200000
+    3:
+      height: 24
+      cost: 750000
+
+# ---------------------------------------
+# Ranks - integrate with LuckPerms (or any permissions plugin) by
+# granting the listed permission node to a LuckPerms group.
+# List order matters: put the HIGHEST rank first so a player who
+# qualifies for multiple tiers gets the best one, not the first match.
+# ---------------------------------------
+ranks:
+  - permission: oreforge.rank.legend
+    display-name: "&d&lLEGEND"
+    sell-bonus: 3.00            # +300% sell multiplier
+    generator-slot-bonus: 30
+    price: "$129.99"
+  - permission: oreforge.rank.baron
+    display-name: "&4&lBARON"
+    sell-bonus: 2.30            # +230%
+    generator-slot-bonus: 22
+    price: "$89.99"
+  - permission: oreforge.rank.tycoon
+    display-name: "&6&lTYCOON"
+    sell-bonus: 1.70            # +170%
+    generator-slot-bonus: 16
+    price: "$59.99"
+  - permission: oreforge.rank.mvp
+    display-name: "&b&lMVP"
+    sell-bonus: 1.20            # +120%
+    generator-slot-bonus: 12
+    price: "$39.99"
+  - permission: oreforge.rank.excavator
+    display-name: "&3&lEXCAVATOR"
+    sell-bonus: 0.80            # +80%
+    generator-slot-bonus: 8
+    price: "$24.99"
+  - permission: oreforge.rank.vip
+    display-name: "&a&lVIP"
+    sell-bonus: 0.50            # +50%
+    generator-slot-bonus: 5
+    price: "$14.99"
+  - permission: oreforge.rank.prospector
+    display-name: "&2&lPROSPECTOR"
+    sell-bonus: 0.30            # +30%
+    generator-slot-bonus: 3
+    price: "$7.99"
+  - permission: oreforge.rank.miner
+    display-name: "&7&lMINER"
+    sell-bonus: 0.15            # +15%
+    generator-slot-bonus: 2
+    price: "$2.99"
+
+# ---------------------------------------
+# In-game store link shown by /ranks - point this at your actual Tebex store
+# ---------------------------------------
+store-url: "https://yourserver.tebex.io"
+
+# ---------------------------------------
+# Crystal Ore - premium, gem-purchased, one-time-sell placeable block
+# ---------------------------------------
+crystal:
+  gem-cost: 150
+  sell-value: 2000
+
+# ---------------------------------------
+# Crystal Crate Key - gem-purchased, opens for a randomized amount
+# of Crystal Ore. Weights are relative (don't need to sum to 100).
+# ---------------------------------------
+# ---------------------------------------
+# Crates - multiple named types, each with its own weighted, mixed reward
+# table (Coins/Gems/Crystal Ore in any combination per entry). "vote" has no
+# gem-cost so it's never sold in the Gem Shop - it's only ever granted by
+# /oreforge voted, as the online-player vote reward.
+# ---------------------------------------
+crates:
+  common:
+    display-name: "&7Common Crate"
+    key-material: TRIPWIRE_HOOK
+    gem-cost: 100
+    rewards:
+      - { coins: 200, weight: 40 }
+      - { coins: 500, weight: 30 }
+      - { gems: 5, weight: 15 }
+      - { coins: 1000, weight: 10 }
+      - { gems: 15, weight: 4 }
+      - { crystals: 1, gems: 10, weight: 1, jackpot: true }
+  rare:
+    display-name: "&9&lRare Crate"
+    key-material: TRIAL_KEY
+    gem-cost: 300
+    rewards:
+      - { coins: 1000, weight: 35 }
+      - { gems: 20, weight: 25 }
+      - { crystals: 1, weight: 20 }
+      - { coins: 5000, weight: 10 }
+      - { crystals: 3, weight: 7 }
+      - { gems: 100, crystals: 2, weight: 3, jackpot: true }
+  legendary:
+    display-name: "&6&lLegendary Crate"
+    key-material: NETHER_STAR
+    gem-cost: 750
+    rewards:
+      - { crystals: 2, weight: 30 }
+      - { gems: 100, weight: 25 }
+      - { crystals: 5, weight: 20 }
+      - { coins: 20000, weight: 15 }
+      - { crystals: 10, gems: 200, weight: 8, jackpot: true }
+      - { crystals: 25, gems: 500, weight: 2, jackpot: true }
+  vote:
+    display-name: "&b&lVote Crate"
+    key-material: EMERALD
+    gem-cost: 0   # not purchasable - granted only by /oreforge voted for online players
+    rewards:
+      - { coins: 500, weight: 40 }
+      - { gems: 10, weight: 30 }
+      - { coins: 1500, weight: 20 }
+      - { gems: 30, crystals: 1, weight: 8, jackpot: true }
+      - { crystals: 3, gems: 50, weight: 2, jackpot: true }
+  mythic:
+    display-name: "&5&lMYTHIC CRATE"
+    key-material: DRAGON_EGG
+    gem-cost: 0   # not sold for Gems at all - direct real-money Tebex purchase only, via /oreforge givecrate
+    rewards:
+      - { crystals: 10, weight: 30 }
+      - { gems: 300, weight: 25 }
+      - { crystals: 20, gems: 200, weight: 20 }
+      - { coins: 100000, weight: 15 }
+      - { crystals: 50, gems: 1000, weight: 8, jackpot: true }
+      - { crystals: 100, gems: 2500, coins: 500000, weight: 2, jackpot: true }
+
+# ---------------------------------------
+# Progression Boosts - direct pay-to-progress-faster consumables. The most
+# aggressive P2W lever in this economy: real money buys instant levels/XP,
+# not just a multiplier. Watch retention after these ship; soften the
+# levels-per-gem-cost ratio if day-7 retention drops after real players hit them.
+# ---------------------------------------
+progression-boosts:
+  level-skip:
+    levels: 5
+    gem-cost: 400
+  xp-surge:
+    xp: 500
+    gem-cost: 250
+
+starting-balance: 100
+
+# ---------------------------------------
+# Community Goal: a shared server-wide BossBar tracking total blocks/crystals
+# mined by everyone combined. Reaching the target auto-triggers a real Double
+# Sell event for the whole server via the existing EventManager, then resets.
+# ---------------------------------------
+community-goal:
+  enabled: true
+  target: 1000000
+  reward-bonus: 0.5
+  reward-duration-hours: 6
+
+# ---------------------------------------
+# Ore Fusion: /fuse combines multiple held Crystal Ore items into one bigger
+# payout, with an escalating bonus for fusing more at once.
+# ---------------------------------------
+ore-fusion:
+  min-fuse-amount: 3
+  bonus-per-item: 0.05   # +5% per crystal beyond the first
+  max-bonus: 0.5         # caps at +50%
+
+# ---------------------------------------
+# Sponsor an Event: any player can pay Gems to trigger a public Double Sell
+# event for the WHOLE server, not just themselves.
+# ---------------------------------------
+sponsor-event:
+  gem-cost: 2000
+  duration-hours: 2
+  bonus: 0.5
+
+# ---------------------------------------
+# Auction House: player-to-player trading. See AuctionManager's javadoc for
+# the full list of design choices made specifically to keep this safe.
+# ---------------------------------------
+auction-house:
+  max-listings-per-player: 5
+  fee-percent: 5   # taken from the sale price on purchase - a currency sink, doesn't go to anyone
+
+# ---------------------------------------
+# Auto-Collector: one-time Gem purchase, generators deposit straight to Coins
+# every tick instead of needing manual collection. Works offline too.
+# ---------------------------------------
+auto-collector:
+  gem-cost: 1000
+
+# ---------------------------------------
+# Custom chat tags: one-time Gem purchase unlocks the ABILITY to set custom
+# text; editing the text afterward is free. All color/formatting codes are
+# stripped from player input - the bracket/color wrapper is fixed by the
+# plugin, never player-controlled.
+# ---------------------------------------
+custom-tag:
+  gem-cost: 1500
+  max-length: 16
+  color: "&b"
+
+# ---------------------------------------
+# OreForge+ subscription (Tebex recurring billing). Delivery command re-runs
+# on every renewal - see /oreforge subscription grant.
+# ---------------------------------------
+subscription:
+  sell-bonus: 0.25       # +25% permanent while active
+  weekly-gems: 50        # granted on first login each week the subscription is active
+  tag: "&b[OreForge+] "
+
+# ---------------------------------------
+# Weekly Rotating Crate (FOMO): the "weekly" crate id automatically points to
+# whichever variant matches the current ISO week, cycling through the list
+# below. Add more variants for a longer rotation before it repeats.
+# ---------------------------------------
+weekly-crate:
+  enabled: true
+  gem-cost: 200
+  key-material: BEACON
+  variants:
+    - name: "&b&lFROZEN CRATE"
+      rewards:
+        - { coins: 2000, weight: 40 }
+        - { gems: 30, weight: 30 }
+        - { crystals: 2, weight: 20 }
+        - { crystals: 5, gems: 100, weight: 10, jackpot: true }
+    - name: "&6&lVOLCANIC CRATE"
+      rewards:
+        - { coins: 2500, weight: 40 }
+        - { gems: 35, weight: 30 }
+        - { crystals: 2, weight: 18 }
+        - { crystals: 6, gems: 80, weight: 10, jackpot: true }
+        - { crystals: 12, gems: 150, weight: 2, jackpot: true }
+    - name: "&a&lJUNGLE CRATE"
+      rewards:
+        - { coins: 1800, weight: 40 }
+        - { gems: 25, weight: 30 }
+        - { crystals: 3, weight: 20 }
+        - { crystals: 7, gems: 90, weight: 10, jackpot: true }
+    - name: "&5&lVOID CRATE"
+      rewards:
+        - { coins: 3000, weight: 35 }
+        - { gems: 40, weight: 30 }
+        - { crystals: 4, weight: 20 }
+        - { crystals: 10, gems: 120, weight: 12, jackpot: true }
+        - { crystals: 20, gems: 300, weight: 3, jackpot: true }
+
+# ---------------------------------------
+# Physical pickaxe appearance tiers - purely visual, mirrors your pickaxe
+# level. Sell bonus math still comes entirely from pickaxe-upgrade above;
+# this just controls what material/tool shows at each level threshold.
+# ---------------------------------------
+pickaxe-appearance:
+  tiers:
+    1: WOODEN_PICKAXE
+    10: STONE_PICKAXE
+    20: IRON_PICKAXE
+    30: GOLDEN_PICKAXE
+    40: DIAMOND_PICKAXE
+    50: NETHERITE_PICKAXE
+
+# ---------------------------------------
+# Mining combo: chain blocks quickly for a ramping temporary bonus
+# ---------------------------------------
+combo:
+  window-seconds: 3        # max gap between mines to keep the combo alive
+  bonus-per-stack: 0.02    # +2% per combo stack
+  max-stacks: 20           # caps at +40%
+  milestone-every: 5       # chat/sound feedback every N combo
+
+# ---------------------------------------
+# Lucky Block: small chance on every mine for a bonus payout
+# ---------------------------------------
+lucky-block:
+  chance: 0.03              # 3% per block
+  bonus-multiplier: 3.0     # bonus = that mine's earnings x this, added on top
+
+# ---------------------------------------
+# Hall of Fame: physical podium showing the top 3 richest players.
+# Pick coordinates in an open, unused area - doesn't need to be near the box grid.
+# ---------------------------------------
+hall-of-fame:
+  enabled: true
+  x: 5000
+  y: 101
+  z: 4980
+
+# ---------------------------------------
+# Vote rewards - hook a vote-listener plugin (Votifier is standard) to run
+# "oreforge voted {player}" on vote. No plugin dependency needed on our side.
+# ---------------------------------------
+vote-rewards:
+  coins: 1000
+  gems: 20
+
+# ---------------------------------------
+# Battle Pass - season track. XP comes from quest claims, login streaks, and
+# prestige (existing trigger points), not new mining hooks. Rewards are
+# Coins/Gems only in this version.
+# ---------------------------------------
+battle-pass:
+  xp-per-tier: 200
+  max-tier: 20
+  premium-cost-gems: 500
+  reset-premium-on-season: true   # matches the common live-service convention of re-buying premium each season
+  xp-rewards:
+    quest-claim: 100
+    streak-claim: 50
+    prestige: 500
+    ascension: 2000   # much bigger than a regular prestige - this is the hardest achievement in the game
+  tiers:
+    1: { free-coins: 500, premium-coins: 1000, premium-gems: 10 }
+    2: { free-coins: 750, premium-gems: 15 }
+    3: { free-coins: 1000, premium-coins: 1500 }
+    4: { free-gems: 10, premium-gems: 25 }
+    5: { free-coins: 2000, premium-coins: 3000, premium-gems: 20 }
+    6: { free-coins: 2500, premium-gems: 20 }
+    7: { free-coins: 3000, premium-coins: 4500 }
+    8: { free-gems: 15, premium-gems: 35 }
+    9: { free-coins: 4000, premium-coins: 6000 }
+    10: { free-coins: 5000, premium-coins: 8000, premium-gems: 40 }
+    11: { free-gems: 20, premium-gems: 50 }
+    12: { free-coins: 6000, premium-coins: 9000 }
+    13: { free-coins: 7000, premium-gems: 45 }
+    14: { free-gems: 25, premium-coins: 11000 }
+    15: { free-coins: 9000, premium-coins: 13000, premium-gems: 60 }
+    16: { free-coins: 10000, premium-gems: 55 }
+    17: { free-gems: 30, premium-coins: 15000 }
+    18: { free-coins: 12000, premium-coins: 17000 }
+    19: { free-coins: 14000, premium-gems: 75 }
+    20: { free-gems: 50, premium-coins: 25000, premium-gems: 150 }
+
+# ---------------------------------------
+# New-player boost: temporary sell bonus for a player's first few hours
+# ---------------------------------------
+new-player-boost:
+  duration-hours: 2
+  bonus: 0.5   # +50% sell multiplier
+
+# ---------------------------------------
+# Sell Booster: temporary, Gem-purchased, stacks with rank + new-player bonus
+# ---------------------------------------
+booster:
+  gem-cost: 250
+  duration-minutes: 15
+  bonus: 1.0   # +100% (i.e. roughly doubles your sell rate while active)
+
+# ---------------------------------------
+# Login streak rewards, keyed by consecutive day. Streak holds at the highest
+# configured day once exceeded (day 8 onward reuses day 7's reward here).
+# ---------------------------------------
+login-streak:
+  rewards:
+    1: { coins: 100 }
+    2: { coins: 250 }
+    3: { coins: 500, gems: 10 }
+    4: { coins: 750 }
+    5: { coins: 1000, gems: 20 }
+    6: { coins: 1500 }
+    7: { coins: 3000, gems: 50 }
+
+# ---------------------------------------
+# Gems-to-coins conversion used ONLY for /top networth ranking, so Gem-tier
+# generators and Coin-tier generators can be compared on one scale.
+# ---------------------------------------
+gems:
+  coin-value: 50
+
+# ---------------------------------------
+# Starter tutorial: mine -> open menu -> upgrade -> place a generator
+# ---------------------------------------
+tutorial:
+  mine-target: 5
+  reward-coins: 500
+  reward-gems: 20
+
+# ---------------------------------------
+# Server-wide events, admin-triggered via /oreforge event ...
+# ---------------------------------------
+events:
+  double-sell:
+    default-duration-hours: 48
+    default-bonus: 1.0   # +100% = double sell
+  ore-rain:
+    material: EMERALD_ORE
+    count-per-box: 3
+
+# ---------------------------------------
+# Cosmetics: purely visual, no gameplay advantage. Each entry needs either
+# a gem-cost (purchasable) or a permission (rank-unlocked, free once ranked).
+# ---------------------------------------
+cosmetics:
+  trails:
+    flame:
+      particle: FLAME
+      gem-cost: 150
+    heart:
+      particle: HEART
+      gem-cost: 150
+    portal:
+      particle: PORTAL
+      gem-cost: 400
+    legend_trail:
+      particle: END_ROD
+      permission: oreforge.rank.legend   # free once you have LEGEND rank
+  tags:
+    miner:
+      display: "&7[Miner] "
+      gem-cost: 100
+    tycoon:
+      display: "&6[Tycoon] "
+      gem-cost: 300
+    legend_tag:
+      display: "&d[LEGEND] "
+      permission: oreforge.rank.legend
+    veteran:
+      display: "&b[Veteran] "
+      playtime-hours: 24   # free, no purchase - automatically unlocks after 24 hours of playtime
+  themes:
+    crystal_cave:
+      border: AMETHYST_BLOCK
+      gem-cost: 300
+    volcanic:
+      border: BLACKSTONE
+      gem-cost: 300
+    ice:
+      border: PACKED_ICE
+      gem-cost: 300
+    legend_theme:
+      border: NETHERITE_BLOCK
+      permission: oreforge.rank.legend
+  pickaxe-skins:
+    candy_cane:
+      material: STONE_PICKAXE
+      gem-cost: 500
+    frostbite:
+      material: DIAMOND_PICKAXE
+      gem-cost: 800
+    molten:
+      material: NETHERITE_PICKAXE
+      gem-cost: 1200
+    legend_skin:
+      material: NETHERITE_PICKAXE
+      permission: oreforge.rank.legend
+
+# ---------------------------------------
+# Daily quests (mine / collect / earn), reset once per real day per player
+# ---------------------------------------
+quests:
+  mine-target: 300
+  mine-reward-coins: 800
+  collect-target: 3
+  collect-reward-coins: 600
+  earn-target: 5000
+  earn-reward-gems: 15
+
+# ---------------------------------------
+# Crown re-evaluation frequency
+# ---------------------------------------
+crown:
+  check-interval-minutes: 10
+
+# ---------------------------------------
+# Referral system: both sides get Gems once the referred player hits
+# EITHER their first prestige OR the playtime threshold, whichever first.
+# ---------------------------------------
+referral:
+  reward-gems: 50
+  playtime-threshold-seconds: 3600   # 1 hour

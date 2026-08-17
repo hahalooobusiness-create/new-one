@@ -1,0 +1,113 @@
+name: OreForge-BoxTycoon
+main: com.oreforge.boxtycoon.OreForgePlugin
+version: '1.0.0'
+api-version: '1.21'
+author: OreForge Team
+description: Personal mining boxes + idle tycoon generators.
+
+commands:
+  box:
+    description: Open your OreForge box menu.
+    usage: /box [create|tp|reset]
+    permission: oreforge.use
+  balance:
+    description: Check your OreForge balance.
+    aliases: [bal, money]
+    permission: oreforge.use
+  prestige:
+    description: Prestige your box for a permanent multiplier.
+    permission: oreforge.use
+  baltop:
+    description: View the top 10 richest players.
+    permission: oreforge.use
+  gems:
+    description: Check your Gems (premium currency) balance.
+    permission: oreforge.use
+  gemtop:
+    description: View the top 10 Gem spenders.
+    permission: oreforge.use
+  top:
+    description: View leaderboards - /top <prestige|networth|playtime>
+    usage: /top <prestige|networth|playtime>
+    permission: oreforge.use
+  cosmetics:
+    description: View and select cosmetic trails, chat tags, and box themes.
+    usage: /cosmetics <trail|tag|theme|customtag> <name>
+    permission: oreforge.use
+  quests:
+    description: View and claim today's daily quests.
+    usage: /quests [claim <mine|collect|earn>]
+    permission: oreforge.use
+  crown:
+    description: See who currently holds the Richest Player crown.
+    permission: oreforge.use
+  ranks:
+    description: Compare all ranks and their bonuses.
+    permission: oreforge.use
+  referral:
+    description: Claim a friend's referral code.
+    usage: /referral <username>
+    permission: oreforge.use
+  visit:
+    description: Visit another player's box (read-only).
+    usage: /visit <player>
+    permission: oreforge.use
+  stats:
+    description: View lifetime stats for yourself or another player.
+    usage: /stats [player]
+    permission: oreforge.use
+  battlepass:
+    description: View, claim, or buy premium for the Battle Pass.
+    usage: /battlepass [buy|claim <tier> <free|premium>]
+    permission: oreforge.use
+  calendar:
+    description: View the full login streak reward calendar.
+    permission: oreforge.use
+  sponsor:
+    description: Pay Gems to trigger a server-wide event.
+    usage: /sponsor doublesell
+    permission: oreforge.use
+  fuse:
+    description: Fuse multiple Crystal Ore into a bonus payout.
+    usage: /fuse <amount>
+    permission: oreforge.use
+  ah:
+    description: Auction House - list, buy, and sell items with other players.
+    usage: /ah <sell|list|buy|cancel|mylistings>
+    permission: oreforge.use
+  oreforge:
+    description: Admin commands - reload, give/take balance and gems, rebuild boxes.
+    usage: /oreforge <reload|give|take|givegems|takegems|setlevel|rebuildbox>
+    permission: oreforge.admin
+
+permissions:
+  oreforge.use:
+    description: Access to all base OreForge commands.
+    default: true
+  oreforge.admin:
+    description: Access to admin commands.
+    default: op
+  oreforge.rank.miner:
+    description: MINER rank - +10% sell multiplier, 1 extra generator slot.
+    default: false
+  oreforge.rank.prospector:
+    description: PROSPECTOR rank - +20% sell multiplier, 2 extra generator slots.
+    default: false
+  oreforge.rank.vip:
+    description: VIP rank - +35% sell multiplier, 3 extra generator slots.
+    default: false
+  oreforge.rank.excavator:
+    description: EXCAVATOR rank - +55% sell multiplier, 5 extra generator slots.
+    default: false
+  oreforge.rank.mvp:
+    description: MVP rank - +80% sell multiplier, 7 extra generator slots.
+    default: false
+  oreforge.rank.tycoon:
+    description: TYCOON rank - +110% sell multiplier, 10 extra generator slots.
+    default: false
+  oreforge.rank.baron:
+    description: BARON rank - +150% sell multiplier, 14 extra generator slots.
+    default: false
+  oreforge.rank.legend:
+    description: LEGEND rank - +200% sell multiplier, 20 extra generator slots.
+    default: false
